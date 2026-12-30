@@ -1,0 +1,405 @@
+:root { --pad: 24px; --ram-gold: #D4A62A; --ram-gold-light: #F0D27E; --ram-line: rgba(255, 255, 255, .10); }
+@font-face { font-family: 'RamKufi'; src: url('./fonts/kufi-ar.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+@font-face { font-family: 'RamNaskh'; src: url('./fonts/naskh-ar.woff2') format('woff2'); font-weight: 300 800; font-display: swap; }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+html, body { margin: 0; min-height: 100%; }
+html { background: #0B2B3C; }
+body { background: #0B2B3C; }
+img { max-width: 100%; }
+@media (min-width: 768px) { :root { --pad: 36px; } }
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: #0B2B3C; }
+
+/* ---- page shell ---- */
+.ram-card {
+    --ram-gold: #D4A62A;
+    --ram-gold-light: #F0D27E;
+    --ram-line: rgba(255, 255, 255, .10);
+    background: #0B2B3C;
+    color: #fff;
+    font-family: 'RamNaskh', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+    gap: 56px;
+}
+
+.ram-card ::selection { background: rgba(212, 166, 42, .35); }
+
+/* ---- hero ---- */
+.ram-hero { display: flex; flex-direction: column; gap: 28px; }
+.ram-hero-copy { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+.ram-eyebrow {
+    margin: 0;
+    font-family: 'RamKufi', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: .04em;
+    color: var(--ram-gold);
+    padding: 5px 12px;
+    border: 1px solid rgba(212, 166, 42, .38);
+    border-radius: 999px;
+}
+.ram-title {
+    margin: 4px 0 0;
+    font-family: 'RamKufi', sans-serif;
+    font-weight: 700;
+    font-size: clamp(42px, 12vw, 58px);
+    line-height: 1.15;
+    letter-spacing: 0;
+    background: linear-gradient(180deg, var(--ram-gold-light), var(--ram-gold));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+.ram-tagline { margin: 0; font-size: 19px; line-height: 1.65; color: rgba(255, 255, 255, .86); max-width: 30ch; }
+.ram-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: 6px;
+    padding: 14px 26px;
+    min-height: 52px;
+    border-radius: 14px;
+    background: linear-gradient(180deg, #E2B840, var(--ram-gold));
+    color: #0B2B3C;
+    font-family: 'RamKufi', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1;
+    text-decoration: none;
+    box-shadow: 0 10px 26px rgba(212, 166, 42, .28);
+    transition: transform .15s ease-out, box-shadow .15s ease-out;
+}
+.ram-cta.is-big { padding: 17px 34px; min-height: 60px; font-size: 19px; border-radius: 16px; }
+.ram-cta svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ram-cta:hover { transform: translateY(-1px); box-shadow: 0 14px 32px rgba(212, 166, 42, .36); }
+.ram-cta:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ram-trust { margin: 2px 0 0; font-size: 14px; line-height: 1.8; color: rgba(255, 255, 255, .62); }
+.ram-trust span { display: block; }
+.ram-hero-art { display: flex; justify-content: center; }
+.ram-hero-art .ram-phone { width: min(228px, 62vw); }
+
+/* ---- phone frame ---- */
+.ram-phone {
+    display: block;
+    padding: 6px;
+    border-radius: 26px;
+    background: #06161F;
+    border: 1px solid rgba(212, 166, 42, .30);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, .38);
+    box-sizing: border-box;
+}
+.ram-phone img { display: block; width: 100%; height: auto; border-radius: 20px; background: #06161F; }
+
+/* ---- sections ---- */
+.ram-section { display: flex; flex-direction: column; gap: 18px; }
+.ram-h2 {
+    margin: 0;
+    font-family: 'RamKufi', sans-serif;
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.35;
+    color: #fff;
+}
+.ram-body { margin: 0; font-size: 16.5px; line-height: 1.75; color: rgba(255, 255, 255, .88); }
+.ram-body.is-soft { color: rgba(255, 255, 255, .62); font-size: 15px; }
+
+/* ---- screenshot strip ---- */
+.ram-strip {
+    display: flex;
+    gap: 16px;
+    margin: 4px calc(-1 * var(--pad)) 0;
+    padding: 4px var(--pad) 10px;
+    list-style: none;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(212, 166, 42, .45) transparent;
+}
+.ram-strip { align-items: flex-start; }
+.ram-shot { flex: 0 0 auto; width: clamp(206px, 64vw, 260px); scroll-snap-align: start; display: flex; flex-direction: column; gap: 10px; }
+.ram-shot-btn { display: block; padding: 0; border: 0; background: none; cursor: zoom-in; border-radius: 26px; text-align: inherit; }
+.ram-shot-btn:focus-visible { outline: 2px solid var(--ram-gold); outline-offset: 3px; }
+.ram-shot-cap { font-family: 'RamKufi', sans-serif; font-size: 13px; font-weight: 500; line-height: 1.5; color: rgba(255, 255, 255, .70); text-align: center; }
+
+/* ---- features ---- */
+.ram-features { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.ram-feature {
+    display: grid;
+    grid-template-columns: 56px minmax(0, 1fr);
+    gap: 14px;
+    align-items: center;
+    padding: 12px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, .035);
+    border: 1px solid var(--ram-line);
+}
+.ram-feature-art {
+    display: grid;
+    place-items: center;
+    width: 56px;
+    height: 108px;
+    border-radius: 12px;
+    overflow: hidden;
+    background: linear-gradient(165deg, #0E3A4E, #08202D);
+    border: 1px solid rgba(212, 166, 42, .22);
+}
+.ram-feature-art img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.ram-feature-art svg { width: 26px; height: 26px; fill: none; stroke: var(--ram-gold); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.ram-feature-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.ram-feature-name { font-family: 'RamKufi', sans-serif; font-size: 15.5px; font-weight: 600; line-height: 1.5; color: #fff; }
+.ram-feature-detail { font-size: 14.5px; line-height: 1.6; color: rgba(255, 255, 255, .62); }
+
+/* ---- steps ---- */
+.ram-steps { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.ram-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 16.5px; line-height: 1.6; color: rgba(255, 255, 255, .88); }
+.ram-step-n {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 999px;
+    background: rgba(212, 166, 42, .16);
+    border: 1px solid rgba(212, 166, 42, .40);
+    color: var(--ram-gold);
+    font-family: 'RamKufi', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* ---- khitma panel ---- */
+.ram-khitma {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    padding: 22px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(212, 166, 42, .10), rgba(212, 166, 42, .02));
+    border: 1px solid rgba(212, 166, 42, .26);
+}
+.ram-khitma-copy { display: flex; flex-direction: column; gap: 10px; }
+.ram-khitma-art { display: flex; justify-content: center; }
+.ram-khitma-art .ram-phone { width: min(200px, 58vw); }
+
+/* ---- note ---- */
+.ram-note {
+    margin: 0;
+    padding: 16px 18px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .04);
+    border-inline-start: 3px solid var(--ram-gold);
+    font-size: 15px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, .74);
+}
+
+/* ---- final call ---- */
+.ram-final {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 34px;
+    border-top: 1px solid var(--ram-line);
+    text-align: center;
+}
+.ram-closing { margin: 0; font-size: 13.5px; line-height: 1.7; color: rgba(255, 255, 255, .52); max-width: 46ch; }
+
+/* ---- spoken notifications ---- */
+.ram-sounds .ram-body { max-width: 52ch; }
+.ram-timeline {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 4px 0 0;
+    padding: 0;
+    list-style: none;
+}
+.ram-timeline::before {
+    content: '';
+    position: absolute;
+    top: 10px;
+    bottom: 16px;
+    inset-inline-start: 7px;
+    width: 1px;
+    background: linear-gradient(to bottom, rgba(212, 166, 42, .55), rgba(212, 166, 42, .10));
+}
+.ram-moment {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding-inline-start: 32px;
+}
+.ram-moment::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 3px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--ram-gold);
+    box-shadow: 0 0 0 4px rgba(212, 166, 42, .13);
+}
+.ram-moment-when {
+    font-family: 'RamKufi', sans-serif;
+    font-size: 12.5px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: rgba(233, 198, 106, .95);
+}
+.ram-moment-line {
+    margin: 0;
+    padding: 13px 16px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, .05);
+    border: 1px solid rgba(255, 255, 255, .07);
+    font-family: 'RamNaskh', serif;
+    font-size: 17.5px;
+    line-height: 1.85;
+    color: #fff;
+}
+.ram-adhan {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    background: rgba(212, 166, 42, .07);
+    border: 1px solid rgba(212, 166, 42, .22);
+}
+.ram-play {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    align-self: flex-start;
+    padding: 11px 20px;
+    border-radius: 999px;
+    border: 1px solid rgba(212, 166, 42, .55);
+    background: rgba(212, 166, 42, .14);
+    color: #F3D27A;
+    font-family: 'RamKufi', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1;
+    cursor: pointer;
+}
+.ram-play:hover { background: rgba(212, 166, 42, .22); }
+.ram-play:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.ram-play-icon { display: inline-flex; width: 15px; height: 15px; }
+.ram-play-icon svg { width: 15px; height: 15px; fill: currentColor; }
+.ram-adhan-note { margin: 0; font-size: 13px; line-height: 1.7; color: rgba(255, 255, 255, .52); }
+.ram-adhan audio { display: none; }
+
+@media (min-width: 768px) {
+    .ram-card { gap: 72px; }
+    .ram-hero { flex-direction: row; align-items: center; gap: 44px; }
+    .ram-hero-copy { flex: 1 1 auto; }
+    .ram-hero-art { flex: 0 0 auto; }
+    .ram-hero-art .ram-phone { width: 232px; }
+    .ram-title { font-size: 62px; }
+    .ram-tagline { font-size: 21px; }
+    .ram-features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .ram-h2 { font-size: 27px; }
+    .ram-moment { display: grid; grid-template-columns: 176px minmax(0, 1fr); align-items: start; gap: 14px; }
+    .ram-moment-when { padding-top: 17px; font-size: 13px; }
+    .ram-moment-line { font-size: 18.5px; }
+    .ram-khitma { flex-direction: row; align-items: center; gap: 36px; padding: 30px 34px; }
+    .ram-khitma-copy { flex: 1 1 auto; }
+    .ram-khitma-art .ram-phone { width: 190px; }
+}
+
+@media (min-width: 900px) {
+    .ram-strip {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 26px 22px;
+        margin: 4px 0 0;
+        padding: 4px 0 0;
+        overflow: visible;
+    }
+    .ram-shot { width: auto; }
+}
+
+@media (min-width: 1000px) {
+    .ram-sounds { max-width: 880px; margin-inline: auto; }
+    .ram-features { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .ram-hero-art .ram-phone { width: 250px; }
+    .ram-title { font-size: 68px; }
+}
+
+/* ---- standalone page shell ---- */
+.ram-card {
+    display: flex;
+    flex-direction: column;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: calc(var(--pad) + 12px) var(--pad) 64px;
+    min-height: 100vh;
+}
+
+/* ---- photo viewer ---- */
+.ram-viewer {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 20px;
+    background: rgba(4, 14, 20, .95);
+}
+.ram-viewer[hidden] { display: none; }
+.ram-viewer-img {
+    width: auto;
+    height: auto;
+    max-width: min(92vw, 420px);
+    max-height: 76vh;
+    border-radius: 18px;
+    background: #06161F;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, .6);
+}
+.ram-viewer-x,
+.ram-viewer-nav {
+    position: absolute;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .25);
+    background: rgba(255, 255, 255, .08);
+    color: #fff;
+    font-size: 26px;
+    line-height: 1;
+    cursor: pointer;
+}
+.ram-viewer-x { top: 16px; inset-inline-start: 16px; font-size: 24px; }
+.ram-viewer-nav { top: 50%; transform: translateY(-50%); }
+.ram-viewer-nav.is-prev { inset-inline-end: 12px; }
+.ram-viewer-nav.is-next { inset-inline-start: 12px; }
+.ram-viewer-bar {
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    font-family: 'RamKufi', sans-serif;
+    font-size: 13px;
+    color: rgba(255, 255, 255, .80);
+}
+.ram-viewer-x:focus-visible,
+.ram-viewer-nav:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+/* ---- adhan button icons ---- */
+.ram-play-icon svg { display: none; }
+.ram-play-icon svg:first-child { display: block; }
+.ram-play.is-playing .ram-play-icon svg:first-child { display: none; }
+.ram-play.is-playing .ram-play-icon svg:last-child { display: block; }
